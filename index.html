@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - iPhone Style with Casio Functions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <header class="calculator-header">
+            <h1>Calculator</h1>
+            <button id="settings-btn" class="settings-btn">⚙️</button>
+        </header>
+
+        <div class="calculator-display">
+            <div class="history-display" id="history-display"></div>
+            <div class="current-display" id="current-display">0</div>
+        </div>
+
+        <div class="calculator-keypad">
+            <!-- Standard Calculator Buttons -->
+            <div class="keypad-row">
+                <button class="btn func" data-action="clear">AC</button>
+                <button class="btn func" data-action="delete">⌫</button>
+                <button class="btn func" data-action="percentage">%</button>
+                <button class="btn operator" data-action="divide">÷</button>
+            </div>
+            <div class="keypad-row">
+                <button class="btn num" data-value="7">7</button>
+                <button class="btn num" data-value="8">8</button>
+                <button class="btn num" data-value="9">9</button>
+                <button class="btn operator" data-action="multiply">×</button>
+            </div>
+            <div class="keypad-row">
+                <button class="btn num" data-value="4">4</button>
+                <button class="btn num" data-value="5">5</button>
+                <button class="btn num" data-value="6">6</button>
+                <button class="btn operator" data-action="subtract">−</button>
+            </div>
+            <div class="keypad-row">
+                <button class="btn num" data-value="1">1</button>
+                <button class="btn num" data-value="2">2</button>
+                <button class="btn num" data-value="3">3</button>
+                <button class="btn operator" data-action="add">+</button>
+            </div>
+            <div class="keypad-row">
+                <button class="btn num zero" data-value="0">0</button>
+                <button class="btn num" data-value="decimal">.</button>
+                <button class="btn equals" data-action="equals">=</button>
+            </div>
+
+            <!-- Scientific Functions (Casio-style) - Hidden by default, toggled by settings -->
+            <div class="keypad-row scientific-row" id="scientific-row-1">
+                <button class="btn func sci" data-action="sin">sin</button>
+                <button class="btn func sci" data-action="cos">cos</button>
+                <button class="btn func sci" data-action="tan">tan</button>
+                <button class="btn func sci" data-action="pi">π</button>
+            </div>
+            <div class="keypad-row scientific-row" id="scientific-row-2">
+                <button class="btn func sci" data-action="log">log</button>
+                <button class="btn func sci" data-action="ln">ln</button>
+                <button class="btn func sci" data-action="sqrt">√</button>
+                <button class="btn func sci" data-action="power">x^y</button>
+            </div>
+            <div class="keypad-row scientific-row" id="scientific-row-3">
+                <button class="btn func sci" data-action="factorial">x!</button>
+                <button class="btn func sci" data-action="exp">e^x</button>
+                <button class="btn func sci" data-action="mod">mod</button>
+                <button class="btn func sci" data-action="ans">Ans</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="settings-modal">
+        <div class="settings-content">
+            <h2>Calculator Settings</h2>
+            <div class="settings-group">
+                <label for="history-toggle">Show History</label>
+                <input type="checkbox" id="history-toggle" checked>
+            </div>
+            <div class="settings-group">
+                <label for="scientific-toggle">Scientific Mode</label>
+                <input type="checkbox" id="scientific-toggle">
+            </div>
+            <div class="settings-group">
+                <label for="casio-version">Casio Version:</label>
+                <select id="casio-version">
+                    <option value="fx-991ES">Casio fx-991ES</option>
+                    <option value="fx-991ES Plus" selected>Casio fx-991ES Plus</option>
+                    <option value="fx-991EX">Casio fx-991EX</option>
+                    <option value="fx-570ES">Casio fx-570ES</option>
+                    <option value="fx-570ES Plus">Casio fx-570ES Plus</option>
+                    <option value="fx-991MS">Casio fx-991MS</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <label for="angle-mode">Angle Mode:</label>
+                <select id="angle-mode">
+                    <option value="deg" selected>Degrees</option>
+                    <option value="rad">Radians</option>
+                    <option value="grad">Gradians</option>
+                </select>
+            </div>
+            <div class="settings-actions">
+                <button id="clear-history-btn" class="btn danger">Clear History</button>
+                <button id="close-settings-btn" class="btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
